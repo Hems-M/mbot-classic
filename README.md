@@ -8,23 +8,31 @@ This repository has the image itself (as a download), the scripts that build it,
 
 ## Download
 
-**Release 2026-10-22:** `2026-10-22-MBOT-UBUNTU-SERVER_IMAGE.img.xz` (2.44 GB, 12 GB on the SD card)
+**Build-16 (2026-12-09):** see [Releases](../../releases/tag/Build-16).
 
-- Download: [Click here!](https://www.dropbox.com/scl/fo/2x70dspqzdd3rrxu60g9n/AIrzrIsXB5RSlizuFKRoO2U?rlkey=6zx5hzsry09gxthtzed7afu9s&st=3z4jw5jq&dl=0)
-- SHA256: `1af1148410ae8aec73227b72c2d04822c77c20ffad5d846ec118bd40ea79dfe8`
+| File | Size | SHA256 |
+|------|------|--------|
+| `mbot-server-24.04.3-20261209-Build-16.img.xz` | 2.17 GB | `7a0056b03d03d3562fa08c906d4131a7bf6f662843f1ab83b80a3654a3003f77` |
 
-Check the download before flashing (macOS: `shasum -a 256`, Linux: `sha256sum`):
+GitHub takes files up to 2 GiB, so the image is in two parts. Join them, then check the result (Linux: `sha256sum -c`):
 
 ```bash
-shasum -a 256 2026-10-22-MBOT-UBUNTU-SERVER_IMAGE.img.xz
+cat mbot-server-24.04.3-20261209-Build-16.img.xz.part-* > mbot-server-24.04.3-20261209-Build-16.img.xz
+shasum -a 256 -c mbot-server-24.04.3-20261209-Build-16.img.xz.sha256
 ```
+
+Windows (Command Prompt): `copy /b name.img.xz.part-a + name.img.xz.part-b name.img.xz`.
+
+Build-16 adds the robot web page (health checks, 3D view, driving, camera, map), `mbot doctor`, and the agent for the instructors' [fleet console](https://github.com/Hems-M/mbot-fleet). It passed the build's tests and has not been tried on a robot yet. The MBot Omni image is in [mbot-omni](https://github.com/Hems-M/mbot-omni).
+
+The first release, 2026-10-22 (`2026-10-22-MBOT-UBUNTU-SERVER_IMAGE.img.xz`, SHA256 `1af1148410ae8aec73227b72c2d04822c77c20ffad5d846ec118bd40ea79dfe8`), is still on [Dropbox](https://www.dropbox.com/scl/fo/2x70dspqzdd3rrxu60g9n/AIrzrIsXB5RSlizuFKRoO2U?rlkey=6zx5hzsry09gxthtzed7afu9s&st=3z4jw5jq&dl=0).
 
 ## Set up a robot
 
 The full student steps are on the ROB550 website pages in `website/` (see [Course website](#course-website)). In short:
 
 1. Flash the image to a 32 GB or larger SD card with [Balena Etcher](https://etcher.balena.io/) or Raspberry Pi Imager.
-2. On the SD card's `bootfs` partition, open `mbot_config.txt` and set `mbot_hostname` (and your home Wi-Fi if you have one).
+2. On the SD card's `system-boot` partition, open `mbot_config.txt` and set `mbot_hostname` (and your home Wi-Fi if you have one).
 3. Put the card in the robot and turn it on. After about a minute the OLED shows the robot's IP address in large digits. Without a known Wi-Fi it starts its own hotspot (`192.168.3.1`, shown with `AP`).
 4. Connect: `ssh mbot@<IP on the OLED>`. The default password is the course default, `i<3robots!`. Change it with `passwd`.
 5. On campus, connect to MWireless: `sudo mwireless-setup`.
